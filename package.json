@@ -1,5 +1,5 @@
 {
-  "name": "simple-home-page-extension",
+  "name": "chrome-extension-template",
   "module": "index.ts",
   "scripts": {
     "build": "bun run config/build.ts",

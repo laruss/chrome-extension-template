@@ -40,39 +40,3 @@ export const storage = {
 			.catch(console.log);
 	},
 };
-
-export const storageLocal = {
-	set: async (key: string, value: unknown) => {
-		return chrome.storage.local
-			.set({ [key]: value })
-			.then(() => value)
-			.catch(console.log);
-	},
-	get: async (key: string) => {
-		return chrome.storage.local
-			.get(key)
-			.then((result) => result[key])
-			.catch(console.log);
-	},
-};
-
-export interface SiteMetadata {
-	title: string;
-	faviconUrl: string;
-}
-
-export async function fetchSiteMetadata(url: string): Promise<SiteMetadata> {
-	const response = await chrome.runtime.sendMessage({
-		type: "FETCH_SITE_METADATA",
-		url,
-	});
-
-	if (!response.success) {
-		throw new Error(response.error || "Failed to fetch metadata");
-	}
-
-	return {
-		title: response.title,
-		faviconUrl: response.faviconUrl,
-	};
-}
