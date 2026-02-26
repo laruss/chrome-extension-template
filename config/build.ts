@@ -28,7 +28,6 @@ await Bun.build({
   entrypoints: resolveEntryPoints([
     service_worker,
     "options/index.tsx",
-    "newtab/index.tsx",
   ]),
   outdir,
 });
